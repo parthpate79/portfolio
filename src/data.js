@@ -53,3 +53,50 @@ export const PORTFOLIO_DATA = {
     }
   }
 };
+const STORAGE_KEY = "PORTFOLIO_USER_DATA_V1";
+
+export function getPortfolioData() {
+    try {
+        const savedData = localStorage.getItem(STORAGE_KEY);
+
+        if (savedData) {
+            return JSON.parse(savedData);
+        }
+    } catch (error) {
+        console.warn("Error reading portfolio data:", error);
+    }
+
+    return PORTFOLIO_DATA;
+}
+
+export function savePortfolioData(data) {
+    try {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(data, null, 2)
+        );
+
+        window.dispatchEvent(
+            new CustomEvent("portfolioDataUpdated", {
+                detail: data
+            })
+        );
+
+        return true;
+    } catch (error) {
+        console.error("Error saving portfolio data:", error);
+        return false;
+    }
+}
+
+export function resetPortfolioData() {
+    localStorage.removeItem(STORAGE_KEY);
+
+    window.dispatchEvent(
+        new CustomEvent("portfolioDataUpdated", {
+            detail: PORTFOLIO_DATA
+        })
+    );
+
+    return PORTFOLIO_DATA;
+}
