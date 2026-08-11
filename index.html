@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyberpunk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parth Patel | Creative Developer & UI/UX Architect Portfolio</title>
+  <meta name="description" content="State-of-the-art interactive creative portfolio featuring WebGL canvas art, glassmorphic UI design, interactive case studies, and live developer playground." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+  <!-- Background Interactive Canvas -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <!-- Navigation Header -->
+  <header class="navbar-header" id="header">
+    <div class="navbar-container">
+      <a href="#hero" class="brand-logo">
+        <span class="logo-icon"><i data-lucide="sparkles"></i></span>
+        <span class="logo-text" id="header-brand-name">Parth Patel</span>
+        <span class="logo-dot"></span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="nav-menu">
+        <a href="#about" class="nav-link"><i data-lucide="user"></i> About</a>
+        <a href="#skills" class="nav-link"><i data-lucide="cpu"></i> Skills</a>
+        <a href="#projects" class="nav-link"><i data-lucide="folder-git-2"></i> Projects</a>
+        <a href="#playground" class="nav-link"><i data-lucide="gamepad-2"></i> Lab</a>
+        <a href="#experience" class="nav-link"><i data-lucide="briefcase"></i> Experience</a>
+        <a href="#contact" class="nav-link"><i data-lucide="send"></i> Contact</a>
+      </nav>
+
+      <!-- Right Action Controls -->
+      <div class="header-actions">
+        <!-- Audio Synth Sound Toggle -->
+        <button id="sound-toggle-btn" class="action-badge" title="Toggle UI Sound Effects">
+          <i data-lucide="volume-x" id="sound-icon"></i>
+          <span class="badge-text" id="sound-text">Audio OFF</span>
+        </button>
+
+        <!-- Theme Dropdown Selector -->
+        <div class="theme-select-wrapper">
+          <i data-lucide="palette" class="theme-icon"></i>
+          <select id="theme-selector" class="theme-select">
+            <option value="cyberpunk">Cyberpunk Neon</option>
+            <option value="emerald">Emerald Matrix</option>
+            <option value="sunset">Sunset Glow</option>
+            <option value="deepspace">Deep Space</option>
+          </select>
+        </div>
+
+        <!-- Quick Data Manager Trigger Button -->
+        <button id="open-admin-btn" class="btn btn-outline-sm edit-data-btn" title="Live update your skills and projects anytime!">
+          <i data-lucide="edit-3"></i> <span>Manage Content</span>
+        </button>
+
+        <!-- Command Palette Trigger -->
+        <button id="cmd-palette-btn" class="cmd-shortcut-btn" title="Open Command Search (Ctrl + K)">
+          <i data-lucide="search"></i>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <!-- Mobile Drawer Toggle -->
+        <button id="mobile-menu-toggle" class="mobile-toggle-btn" aria-label="Toggle Menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Overlay -->
+  <div id="mobile-drawer" class="mobile-drawer">
+    <div class="drawer-header">
+      <span class="logo-text">Navigation</span>
+      <button id="close-drawer-btn" class="icon-btn"><i data-lucide="x"></i></button>
+    </div>
+    <nav class="drawer-links">
+      <a href="#about" class="drawer-link"><i data-lucide="user"></i> About</a>
+      <a href="#skills" class="drawer-link"><i data-lucide="cpu"></i> Skills Matrix</a>
+      <a href="#projects" class="drawer-link"><i data-lucide="folder-git-2"></i> Showcase Projects</a>
+      <a href="#playground" class="drawer-link"><i data-lucide="gamepad-2"></i> Creative Lab</a>
+      <a href="#experience" class="drawer-link"><i data-lucide="briefcase"></i> Experience Timeline</a>
+      <a href="#contact" class="drawer-link"><i data-lucide="send"></i> Contact Me</a>
+      <button id="mobile-edit-btn" class="btn btn-primary w-full mt-4"><i data-lucide="edit-3"></i> Manage Content</button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="hero-container">
+        
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-pulse"></span>
+            <span id="hero-availability">Available for Freelance & High-Impact Roles</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text" id="hero-name">Parth Patel</span>
+          </h1>
+
+          <div class="typing-container">
+            <span class="typing-prefix">I design & build</span>
+            <span id="typed-text" class="typed-text"></span>
+            <span class="cursor-blink">|</span>
+          </div>
+
+          <p class="hero-bio" id="hero-bio">
+            Crafting digital experiences at the intersection of aesthetic design, interactive WebGL canvas, and ultra-high-performance web architecture.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary btn-glow">
+              <i data-lucide="sparkles"></i> Explore Showcase Works
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <i data-lucide="send"></i> Get In Touch
+            </a>
+            <button id="hero-edit-trigger" class="btn btn-outline" title="Instant live update skills and details">
+              <i data-lucide="sliders"></i> Edit Portfolio Data
+            </button>
+          </div>
+
+          <!-- Hero Stats Bar -->
+          <div class="hero-stats-grid" id="hero-stats-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="avatar-frame-wrapper">
+            <div class="avatar-ring-glow"></div>
+            <div class="avatar-inner">
+              <img id="hero-avatar-img" src="dist/images/hero_avatar.png" alt="Profile Portrait" class="hero-avatar-image" />
+            </div>
+            <div class="floating-tech-badge badge-1">
+              <i data-lucide="code-2"></i>
+              <span>Full Stack</span>
+            </div>
+            <div class="floating-tech-badge badge-2">
+              <i data-lucide="box"></i>
+              <span>3D / WebGL</span>
+            </div>
+            <div class="floating-tech-badge badge-3">
+              <i data-lucide="layers"></i>
+              <span>UI Architect</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT & SKILLS SECTION -->
+    <section id="skills" class="section-padding">
+      <div class="container">
+        
+        <div class="section-header center">
+          <span class="section-badge"><i data-lucide="cpu"></i> TECHNICAL PROFICIENCY</span>
+          <h2 class="section-title">Interactive <span class="gradient-text">Skill Matrix</span></h2>
+          <p class="section-subtitle">
+            Explore my core competencies across software engineering, creative technology, and interface architecture.
+          </p>
+        </div>
+
+        <!-- Skill Filters Bar -->
+        <div class="skills-filter-bar" id="skill-filter-bar">
+          <button class="filter-tab active" data-skill-cat="all">All Skills</button>
+          <button class="filter-tab" data-skill-cat="frontend">Frontend & UI</button>
+          <button class="filter-tab" data-skill-cat="backend">Backend & DB</button>
+          <button class="filter-tab" data-skill-cat="creative">Creative Tech & 3D</button>
+          <button class="filter-tab" data-skill-cat="design">Design & Architecture</button>
+        </div>
+
+        <!-- Skills Grid Container -->
+        <div class="skills-grid" id="skills-grid-container">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Quick Add Skill Banner -->
+        <div class="quick-add-banner">
+          <div class="banner-info">
+            <i data-lucide="plus-circle" class="banner-icon"></i>
+            <div>
+              <h4>Want to add a new skill to your portfolio anytime?</h4>
+              <p>Click below to update your skill matrix live with custom percentages and category tags.</p>
+            </div>
+          </div>
+          <button id="add-skill-quick-btn" class="btn btn-secondary-sm">
+            <i data-lucide="plus"></i> Add New Skill
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS SHOWCASE SECTION -->
+    <section id="projects" class="section-padding alt-bg">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="section-badge"><i data-lucide="folder-git-2"></i> FEATURED WORK</span>
+          <h2 class="section-title">Showcase <span class="gradient-text">Projects</span></h2>
+          <p class="section-subtitle">
+            A curated collection of web applications, WebGL visualizers, and digital design platforms.
+          </p>
+        </div>
+
+        <!-- Project Filter Tabs -->
+        <div class="projects-filter-bar" id="project-filter-bar">
+          <button class="project-tab active" data-proj-cat="all">All Works</button>
+          <button class="project-tab" data-proj-cat="webapps">Web Applications</button>
+          <button class="project-tab" data-proj-cat="creative">Creative Tech & 3D</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid" id="projects-grid-container">
+          <!-- Rendered dynamically -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CREATIVE PLAYGROUND LAB -->
+    <section id="playground" class="section-padding">
+      <div class="container">
+
+        <div class="section-header center">
+          <span class="section-badge"><i data-lucide="gamepad-2"></i> INTERACTIVE LAB</span>
+          <h2 class="section-title">Creative <span class="gradient-text">Playground</span></h2>
+          <p class="section-subtitle">
+            Interact with live generative canvas art algorithms and play synth sound patterns right inside your browser!
+          </p>
+        </div>
+
+        <div class="playground-layout">
+          <!-- Generative Canvas Studio -->
+          <div class="glass-card playground-card">
+            <div class="card-header-bar">
+              <div class="card-title-group">
+                <i data-lucide="sparkles" class="icon-accent"></i>
+                <h3>Generative Particle Canvas Studio</h3>
+              </div>
+              <button id="export-canvas-btn" class="btn btn-outline-sm">
+                <i data-lucide="download"></i> Save Image (.PNG)
+              </button>
+            </div>
+
+            <div class="canvas-preview-container">
+              <canvas id="playground-canvas"></canvas>
+            </div>
+
+            <!-- Controls Panel -->
+            <div class="playground-controls-grid">
+              <div class="control-group">
+                <label>Particle Density: <span id="val-count">120</span></label>
+                <input type="range" id="ctrl-count" min="30" max="300" value="120" />
+              </div>
+
+              <div class="control-group">
+                <label>Motion Velocity: <span id="val-speed">1.5x</span></label>
+                <input type="range" id="ctrl-speed" min="1" max="5" step="0.5" value="1.5" />
+              </div>
+
+              <div class="control-group">
+                <label>Color Palette</label>
+                <select id="ctrl-palette" class="control-select">
+                  <option value="neon">Neon Cyberpunk</option>
+                  <option value="emerald">Emerald Matrix</option>
+                  <option value="sunset">Sunset Gold</option>
+                  <option value="cosmic">Cosmic Blue</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label>Vortex Spin Rate</label>
+                <input type="range" id="ctrl-spin" min="0" max="10" value="2" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Web Audio Synth Synthesizer -->
+          <div class="glass-card playground-card audio-synth-card">
+            <div class="card-header-bar">
+              <div class="card-title-group">
+                <i data-lucide="music" class="icon-accent"></i>
+                <h3>Web Audio Synthesizer Pad</h3>
+              </div>
+              <span class="status-tag">Live Synth Engine</span>
+            </div>
+
+            <p class="synth-desc">
+              Click the audio pads below or press keys 1-6 to synthesize retro-futuristic sound notes!
+            </p>
+
+            <div class="synth-pads-grid">
+              <button class="synth-pad" data-freq="261.63" data-note="C4"><span>C4</span><kbd>1</kbd></button>
+              <button class="synth-pad" data-freq="329.63" data-note="E4"><span>E4</span><kbd>2</kbd></button>
+              <button class="synth-pad" data-freq="392.00" data-note="G4"><span>G4</span><kbd>3</kbd></button>
+              <button class="synth-pad" data-freq="493.88" data-note="B4"><span>B4</span><kbd>4</kbd></button>
+              <button class="synth-pad" data-freq="523.25" data-note="C5"><span>C5</span><kbd>5</kbd></button>
+              <button class="synth-pad" data-freq="659.25" data-note="E5"><span>E5</span><kbd>6</kbd></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EXPERIENCE TIMELINE -->
+    <section id="experience" class="section-padding alt-bg">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="section-badge"><i data-lucide="briefcase"></i> CAREER PATH</span>
+          <h2 class="section-title">Work <span class="gradient-text">Experience</span></h2>
+          <p class="section-subtitle">
+            A journey through my software engineering roles, key achievements, and impact.
+          </p>
+        </div>
+
+        <div class="experience-timeline" id="experience-timeline-container">
+          <!-- Rendered dynamically -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials" class="section-padding">
+      <div class="container">
+
+        <div class="section-header center">
+          <span class="section-badge"><i data-lucide="message-square"></i> ENDORSEMENTS</span>
+          <h2 class="section-title">Client <span class="gradient-text">Recommendations</span></h2>
+        </div>
+
+        <div class="testimonials-grid" id="testimonials-grid-container">
+          <!-- Rendered dynamically -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section-padding alt-bg">
+      <div class="container">
+
+        <div class="contact-card-wrapper glass-card">
+          <div class="contact-grid">
+
+            <div class="contact-info-side">
+              <span class="section-badge"><i data-lucide="send"></i> GET IN TOUCH</span>
+              <h2 class="contact-title">Let's build something <span class="gradient-text">extraordinary</span> together.</h2>
+              <p class="contact-lead">
+                Have a project in mind, need a custom web experience, or want to discuss full-time/freelance opportunities?
+              </p>
+
+              <div class="contact-method-list">
+                <div class="contact-method-item">
+                  <div class="method-icon"><i data-lucide="mail"></i></div>
+                  <div>
+                    <span class="method-label">Direct Email</span>
+                    <a href="mailto:alex.rivers.dev@example.com" id="contact-email-link" class="method-value">alex.rivers.dev@example.com</a>
+                  </div>
+                  <button id="copy-email-btn" class="icon-btn-sm" title="Copy Email">
+                    <i data-lucide="copy"></i>
+                  </button>
+                </div>
+
+                <div class="contact-method-item">
+                  <div class="method-icon"><i data-lucide="map-pin"></i></div>
+                  <div>
+                    <span class="method-label">Location & Timezone</span>
+                    <span id="contact-location-text" class="method-value">San Francisco, CA (UTC-7)</span>
+                  </div>
+                </div>
+
+                <div class="contact-method-item">
+                  <div class="method-icon"><i data-lucide="clock"></i></div>
+                  <div>
+                    <span class="method-label">Current Local Time</span>
+                    <span id="local-time-clock" class="method-value text-accent">--:--:-- PM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Social Links -->
+              <div class="social-links-grid">
+                <a href="https://github.com" target="_blank" rel="noopener" class="social-btn"><i data-lucide="github"></i> GitHub</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-btn"><i data-lucide="linkedin"></i> LinkedIn</a>
+                <a href="https://twitter.com" target="_blank" rel="noopener" class="social-btn"><i data-lucide="twitter"></i> Twitter</a>
+              </div>
+            </div>
+
+            <!-- Interactive Form -->
+            <form id="contact-form" class="contact-form-side">
+              <h3>Send Message</h3>
+              
+              <div class="form-group">
+                <label for="form-name">Your Name</label>
+                <input type="text" id="form-name" placeholder="John Doe" required />
+              </div>
+
+              <div class="form-group">
+                <label for="form-email">Your Email Address</label>
+                <input type="email" id="form-email" placeholder="john@example.com" required />
+              </div>
+
+              <div class="form-group">
+                <label>Estimated Project Scope / Budget</label>
+                <div class="budget-options">
+                  <button type="button" class="budget-chip active" data-budget="< $5k">&lt; $5k</button>
+                  <button type="button" class="budget-chip" data-budget="$5k - $15k">$5k - $15k</button>
+                  <button type="button" class="budget-chip" data-budget="$15k+">$15k+</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="form-message">Project Details / Message</label>
+                <textarea id="form-message" rows="4" placeholder="Tell me about your goals, timelines, or questions..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-full btn-glow">
+                <i data-lucide="send"></i> Send Project Inquiry
+              </button>
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-left">
+        <span class="gradient-text font-bold" id="footer-name">Parth Patel</span> &copy; <span id="footer-year">2026</span> — Designed & Built with passion.
+      </div>
+
+      <div class="footer-right">
+        <button id="scroll-to-top" class="scroll-top-btn" title="Back to top">
+          <i data-lucide="arrow-up"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- MODALS & OVERLAYS                          -->
+  <!-- ========================================== -->
+
+  <!-- CASE STUDY MODAL -->
+  <div id="case-study-modal" class="modal-overlay">
+    <div class="modal-card glass-card">
+      <button class="modal-close-btn" id="close-modal-btn"><i data-lucide="x"></i></button>
+      <div class="modal-body" id="case-study-content">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE PORTFOLIO CONTENT MANAGER MODAL (User Edit Day-by-Day) -->
+  <div id="admin-modal" class="modal-overlay">
+    <div class="modal-card glass-card admin-modal-card">
+      <div class="modal-header-bar">
+        <div class="modal-title-group">
+          <i data-lucide="sliders" class="icon-accent"></i>
+          <h3>Live Portfolio Content Manager</h3>
+        </div>
+        <button class="modal-close-btn" id="close-admin-btn"><i data-lucide="x"></i></button>
+      </div>
+
+      <div class="admin-tab-bar">
+        <button class="admin-tab active" data-admin-tab="personal">Personal Bio & Links</button>
+        <button class="admin-tab" data-admin-tab="skills">Manage Skills</button>
+        <button class="admin-tab" data-admin-tab="projects">Manage Projects</button>
+        <button class="admin-tab" data-admin-tab="json">Raw JSON Mode</button>
+      </div>
+
+      <div class="admin-tab-content-container">
+        <!-- Tab 1: Personal Info -->
+        <div class="admin-tab-panel active" id="panel-personal">
+          <form id="admin-personal-form" class="admin-form">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Your Full Name</label>
+                <input type="text" id="adm-name" required />
+              </div>
+              <div class="form-group">
+                <label>Title / Role</label>
+                <input type="text" id="adm-role" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Availability Badge Text</label>
+              <input type="text" id="adm-availability" required />
+            </div>
+
+            <div class="form-group">
+              <label>Short Bio</label>
+              <textarea id="adm-bio" rows="3" required></textarea>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Contact Email</label>
+                <input type="email" id="adm-email" required />
+              </div>
+              <div class="form-group">
+                <label>Location & Timezone</label>
+                <input type="text" id="adm-location" required />
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label>GitHub Link</label>
+                <input type="url" id="adm-github" />
+              </div>
+              <div class="form-group">
+                <label>LinkedIn Link</label>
+                <input type="url" id="adm-linkedin" />
+              </div>
+              <div class="form-group">
+                <label>Twitter Link</label>
+                <input type="url" id="adm-twitter" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-2">
+              <i data-lucide="check"></i> Save Personal Details
+            </button>
+          </form>
+        </div>
+
+        <!-- Tab 2: Skills Manager -->
+        <div class="admin-tab-panel" id="panel-skills">
+          <div class="admin-action-row">
+            <h4>Skills List (<span id="skill-count-badge">0</span>)</h4>
+            <button id="adm-add-skill-btn" class="btn btn-secondary-sm">
+              <i data-lucide="plus"></i> Add New Skill
+            </button>
+          </div>
+          <div id="admin-skills-list" class="admin-items-list">
+            <!-- Dynamic skills list with edit & delete buttons -->
+          </div>
+        </div>
+
+        <!-- Tab 3: Projects Manager -->
+        <div class="admin-tab-panel" id="panel-projects">
+          <div class="admin-action-row">
+            <h4>Projects List (<span id="project-count-badge">0</span>)</h4>
+            <button id="adm-add-project-btn" class="btn btn-secondary-sm">
+              <i data-lucide="plus"></i> Add New Project
+            </button>
+          </div>
+          <div id="admin-projects-list" class="admin-items-list">
+            <!-- Dynamic projects list -->
+          </div>
+        </div>
+
+        <!-- Tab 4: Raw JSON -->
+        <div class="admin-tab-panel" id="panel-json">
+          <p class="text-sm opacity-80 mb-2">
+            You can export your complete portfolio data as JSON, paste updated data, or reset to defaults anytime.
+          </p>
+          <textarea id="adm-json-textarea" rows="12" class="json-code-textarea"></textarea>
+          <div class="admin-json-actions mt-3">
+            <button id="save-json-btn" class="btn btn-primary"><i data-lucide="save"></i> Apply JSON Data</button>
+            <button id="copy-json-btn" class="btn btn-secondary"><i data-lucide="copy"></i> Copy JSON</button>
+            <button id="reset-data-btn" class="btn btn-danger"><i data-lucide="refresh-cw"></i> Reset To Defaults</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE OVERLAY -->
+  <div id="cmd-palette-overlay" class="modal-overlay">
+    <div class="cmd-palette-card glass-card">
+      <div class="cmd-search-input-wrapper">
+        <i data-lucide="search" class="cmd-search-icon"></i>
+        <input type="text" id="cmd-search-input" placeholder="Type a command or jump to section (e.g. skills, projects, contact, theme)..." />
+        <span class="cmd-esc-tag">ESC</span>
+      </div>
+
+      <div class="cmd-results-list" id="cmd-results-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
