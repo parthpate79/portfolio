@@ -1,29 +1,25 @@
 /**
- * MAIN ENTRYPOINT: PORTFOLIO CONTROLLER
+ * MAIN ENTRYPOINT: PARTH PATEL PORTFOLIO CONTROLLER
  */
 import { getPortfolioData } from './data.js';
 import { initBackgroundCanvas } from './canvas.js';
-import { toggleSound, isSoundEnabled, playClickSound, playSuccessSound } from './audio.js';
 import { renderProjectsGrid, initProjectFilters } from './projects.js';
-import { initPlaygroundStudio } from './playground.js';
 import { initCommandPalette } from './commandPalette.js';
 import { initAdminModal } from './adminModal.js';
 import * as lucide from 'lucide';
 
-// Attach lucide globally for dynamic icon creation
 window.lucide = lucide;
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Initialize Canvas & Playground
+  // 1. Initialize Background Canvas & Command Palette
   initBackgroundCanvas();
-  initPlaygroundStudio();
   initCommandPalette();
 
   // 2. Load & Render Portfolio Data
   let portfolioData = getPortfolioData();
   renderAllPortfolioContent(portfolioData);
 
-  // 3. Initialize Admin Live Data Manager
+  // 3. Initialize Admin Content Manager
   initAdminModal((updatedData) => {
     portfolioData = updatedData;
     renderAllPortfolioContent(portfolioData);
@@ -32,22 +28,16 @@ document.addEventListener('DOMContentLoaded', () => {
   // 4. Setup Theme Selector
   setupThemeSelector();
 
-  // 5. Setup Audio Sound Toggle
-  setupAudioToggle();
-
-  // 6. Setup Live Clock & Local Time
-  setupLiveClock();
-
-  // 7. Setup Form & Copy Email Handlers
+  // 5. Setup Form & Copy Email Handlers
   setupContactForm();
 
-  // 8. Setup Mobile Drawer Toggle
+  // 6. Setup Mobile Drawer Toggle
   setupMobileDrawer();
 
-  // 9. Typing Effect in Hero
+  // 7. Typing Effect in Hero
   initTypingEffect();
 
-  // 10. Scroll Observer for Back to Top Button
+  // 8. Scroll Observer for Back to Top Button
   setupScrollControls();
 });
 
@@ -55,21 +45,27 @@ document.addEventListener('DOMContentLoaded', () => {
  * Renders all dynamic sections from active portfolioData
  */
 function renderAllPortfolioContent(data) {
-  const { personalInfo, skills, projects, experiences, testimonials } = data;
+  const { personalInfo, skills, projects, experiences, education } = data;
 
-  // Hero Section
+  // Hero & Personal Info
   if (personalInfo) {
     setTextContent('header-brand-name', personalInfo.name);
     setTextContent('hero-name', personalInfo.name);
     setTextContent('footer-name', personalInfo.name);
     setTextContent('hero-bio', personalInfo.bio);
     setTextContent('hero-availability', personalInfo.availability);
-    setTextContent('contact-location-text', personalInfo.location || "San Francisco, CA");
-    
+    setTextContent('contact-location-text', personalInfo.location);
+
+    const avatarImg = document.getElementById('hero-avatar-img');
+    if (avatarImg && personalInfo.avatar) {
+      avatarImg.src = personalInfo.avatar;
+    }
+
+    const primaryEmail = Array.isArray(personalInfo.emails) ? personalInfo.emails[0] : personalInfo.email;
     const emailLink = document.getElementById('contact-email-link');
-    if (emailLink && personalInfo.email) {
-      emailLink.textContent = personalInfo.email;
-      emailLink.href = `mailto:${personalInfo.email}`;
+    if (emailLink && primaryEmail) {
+      emailLink.textContent = primaryEmail;
+      emailLink.href = `mailto:${primaryEmail}`;
     }
 
     // Hero Stats
@@ -87,15 +83,15 @@ function renderAllPortfolioContent(data) {
   // Skills Matrix
   renderSkillsMatrix(skills || []);
 
-  // Projects Grid & Filters
+  // Deployed Projects Grid & Filters
   renderProjectsGrid(projects || [], 'all');
   initProjectFilters(projects || []);
 
-  // Experience Timeline
+  // Experience Timeline (Internship)
   renderExperienceTimeline(experiences || []);
 
-  // Testimonials Grid
-  renderTestimonials(testimonials || []);
+  // Academic Education Grid
+  renderEducationGrid(education || []);
 
   // Refresh Lucide Icons
   if (window.lucide) {
@@ -119,13 +115,7 @@ function renderSkillsMatrix(skills, activeCat = 'all') {
     <div class="glass-card skill-card">
       <div class="skill-card-top">
         <div class="skill-info">
-          <div class="skill-icon-box">
-            <i data-lucide="${skill.icon || 'code'}"></i>
-          </div>
-          <div>
-            <div class="skill-name">${skill.name}</div>
-            <span class="tag-badge" style="font-size: 0.7rem; text-transform: uppercase;">${skill.category}</span>
-          </div>
+          <div class="skill-name">${skill.name}</div>
         </div>
         <span class="skill-percent">${skill.level}%</span>
       </div>
@@ -135,13 +125,9 @@ function renderSkillsMatrix(skills, activeCat = 'all') {
     </div>
   `).join('');
 
-  if (window.lucide) window.lucide.createIcons();
-
-  // Attach filter events
   if (filterBar) {
     filterBar.querySelectorAll('.filter-tab').forEach(tab => {
       tab.addEventListener('click', (e) => {
-        playClickSound();
         filterBar.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
         e.target.classList.add('active');
         const cat = e.target.getAttribute('data-skill-cat');
@@ -152,11 +138,20 @@ function renderSkillsMatrix(skills, activeCat = 'all') {
 }
 
 /**
- * Renders Experience Timeline
+ * Renders Internship / Work Experience Timeline
  */
 function renderExperienceTimeline(experiences) {
   const container = document.getElementById('experience-timeline-container');
   if (!container) return;
+
+  if (!experiences || experiences.length === 0) {
+    container.innerHTML = `
+      <div class="glass-card p-6 text-center">
+        <p class="text-muted">No internship experience listed.</p>
+      </div>
+    `;
+    return;
+  }
 
   container.innerHTML = experiences.map(exp => `
     <div class="glass-card timeline-card">
@@ -164,32 +159,42 @@ function renderExperienceTimeline(experiences) {
         <h3 class="timeline-role">${exp.role}</h3>
         <span class="timeline-period">${exp.period}</span>
       </div>
-      <div class="timeline-company">${exp.company} • ${exp.location}</div>
-      <p style="color: var(--text-muted); font-size: 0.95rem;">${exp.details}</p>
+      <div class="timeline-company">${exp.company} • ${exp.department || 'Software'} • ${exp.location}</div>
+      <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 14px;">${exp.details}</p>
+      ${exp.keySkills ? `
+        <div class="flex flex-wrap gap-2">
+          ${exp.keySkills.map(k => `<span class="tag-badge" style="background: rgba(99, 102, 241, 0.15); color: var(--accent-secondary);">${k}</span>`).join('')}
+        </div>
+      ` : ''}
     </div>
   `).join('');
 }
 
 /**
- * Renders Testimonials
+ * Renders Academic Education Grid
  */
-function renderTestimonials(testimonials) {
-  const container = document.getElementById('testimonials-grid-container');
+function renderEducationGrid(education) {
+  const container = document.getElementById('education-grid-container');
   if (!container) return;
 
-  container.innerHTML = testimonials.map(t => `
-    <div class="glass-card testimonial-card">
-      <div class="rating-stars">
-        ${'<i data-lucide="star" style="width:16px; fill:#f59e0b;"></i>'.repeat(t.rating || 5)}
+  if (!education || education.length === 0) {
+    container.innerHTML = `
+      <div class="glass-card p-6 text-center">
+        <p class="text-muted">No education records listed.</p>
       </div>
-      <p class="testimonial-quote">"${t.quote}"</p>
-      <div class="testimonial-author">
-        <img src="${t.avatar}" alt="${t.name}" class="author-avatar" />
-        <div>
-          <div class="author-name">${t.name}</div>
-          <div class="author-role">${t.title}, ${t.company}</div>
-        </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = education.map(edu => `
+    <div class="glass-card feature-card">
+      <div class="card-badge-header flex items-center justify-between">
+        <span class="tag-badge-accent">${edu.period}</span>
+        <span style="font-size: 0.8rem; color: var(--text-dim);">${edu.location}</span>
       </div>
+      <h3 class="card-heading">${edu.institution}</h3>
+      <p class="card-subheading">${edu.degree} ${edu.school ? `• ${edu.school}` : ''}</p>
+      <p class="card-highlight">${edu.score}</p>
     </div>
   `).join('');
 }
@@ -202,10 +207,10 @@ function initTypingEffect() {
   if (!typedEl) return;
 
   const roles = [
-    "High-Performance Web Apps",
-    "Interactive WebGL Canvas 3D",
-    "Glassmorphic UI Systems",
-    "Scalable Full-Stack Products"
+    "Full-Stack MERN Developer",
+    "C++ & DSA Programmer (150+ Solved)",
+    "ICT Undergraduate at PDEU",
+    "REST API & Database Engineer"
   ];
 
   let roleIdx = 0;
@@ -248,49 +253,9 @@ function setupThemeSelector() {
   if (!selector) return;
 
   selector.addEventListener('change', (e) => {
-    playClickSound();
     document.documentElement.setAttribute('data-theme', e.target.value);
     showToast(`Theme changed to ${e.target.options[e.target.selectedIndex].text}`);
   });
-}
-
-/**
- * Setup Audio Sound Toggle
- */
-function setupAudioToggle() {
-  const btn = document.getElementById('sound-toggle-btn');
-  const icon = document.getElementById('sound-icon');
-  const text = document.getElementById('sound-text');
-
-  if (!btn) return;
-
-  btn.addEventListener('click', () => {
-    const enabled = toggleSound();
-    btn.classList.toggle('active', enabled);
-    text.textContent = enabled ? 'Audio ON' : 'Audio OFF';
-    if (icon) {
-      icon.setAttribute('data-lucide', enabled ? 'volume-2' : 'volume-x');
-    }
-    if (window.lucide) window.lucide.createIcons();
-    if (enabled) playSuccessSound();
-    showToast(enabled ? "Sound synth feedback activated" : "Sound feedback muted");
-  });
-}
-
-/**
- * Live Clock
- */
-function setupLiveClock() {
-  const clock = document.getElementById('local-time-clock');
-  if (!clock) return;
-
-  function updateTime() {
-    const now = new Date();
-    clock.textContent = now.toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' PST';
-  }
-
-  updateTime();
-  setInterval(updateTime, 1000);
 }
 
 /**
@@ -301,18 +266,9 @@ function setupContactForm() {
   const copyBtn = document.getElementById('copy-email-btn');
 
   if (form) {
-    form.querySelectorAll('.budget-chip').forEach(chip => {
-      chip.addEventListener('click', (e) => {
-        playClickSound();
-        form.querySelectorAll('.budget-chip').forEach(c => c.classList.remove('active'));
-        e.currentTarget.classList.add('active');
-      });
-    });
-
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      playSuccessSound();
-      showToast("Message sent successfully! I will reach out shortly.");
+      showToast("Message sent successfully! Thank you for reaching out.");
       form.reset();
     });
   }
@@ -321,7 +277,6 @@ function setupContactForm() {
     copyBtn.addEventListener('click', () => {
       const email = document.getElementById('contact-email-link')?.textContent || '';
       navigator.clipboard.writeText(email);
-      playSuccessSound();
       showToast("Email address copied to clipboard!");
     });
   }

@@ -1,17 +1,14 @@
 /**
- * LIVE CONTENT MANAGER MODAL (User Edit Day-by-Day)
+ * LIVE RESUME & CONTENT MANAGER MODAL
  */
 import { getPortfolioData, savePortfolioData, resetPortfolioData } from './data.js';
-import { playClickSound, playSuccessSound } from './audio.js';
 import { showToast } from './main.js';
 
 export function initAdminModal(onDataUpdateCallback) {
   const modal = document.getElementById('admin-modal');
   const openBtns = [
     document.getElementById('open-admin-btn'),
-    document.getElementById('hero-edit-trigger'),
-    document.getElementById('mobile-edit-btn'),
-    document.getElementById('add-skill-quick-btn')
+    document.getElementById('mobile-edit-btn')
   ];
   const closeBtn = document.getElementById('close-admin-btn');
   const tabs = document.querySelectorAll('.admin-tab');
@@ -20,7 +17,6 @@ export function initAdminModal(onDataUpdateCallback) {
   if (!modal) return;
 
   function openModal(defaultTab = 'personal') {
-    playClickSound();
     populateAdminForms();
     switchTab(defaultTab);
     modal.classList.add('active');
@@ -49,42 +45,36 @@ export function initAdminModal(onDataUpdateCallback) {
 
   tabs.forEach(tab => {
     tab.addEventListener('click', (e) => {
-      playClickSound();
       const target = e.target.getAttribute('data-admin-tab');
       switchTab(target);
     });
   });
 
-  // Populate Forms with Current Data
   function populateAdminForms() {
     const data = getPortfolioData();
-
-    // Personal Form
     const p = data.personalInfo || {};
+
     document.getElementById('adm-name').value = p.name || '';
     document.getElementById('adm-role').value = p.role || '';
     document.getElementById('adm-availability').value = p.availability || '';
     document.getElementById('adm-bio').value = p.bio || '';
-    document.getElementById('adm-email').value = p.email || '';
+    
+    const primaryEmail = Array.isArray(p.emails) ? p.emails[0] : p.email;
+    document.getElementById('adm-email').value = primaryEmail || '';
     document.getElementById('adm-location').value = p.location || '';
     document.getElementById('adm-github').value = p.github || '';
-    document.getElementById('adm-linkedin').value = p.linkedin || '';
-    document.getElementById('adm-twitter').value = p.twitter || '';
+    document.getElementById('adm-leetcode').value = p.leetcode || '';
+    document.getElementById('adm-phone').value = p.phone || '';
 
-    // Skills List
     renderAdminSkillsList(data.skills || []);
-
-    // Projects List
     renderAdminProjectsList(data.projects || []);
 
-    // Raw JSON Textarea
     const jsonTextarea = document.getElementById('adm-json-textarea');
     if (jsonTextarea) {
       jsonTextarea.value = JSON.stringify(data, null, 2);
     }
   }
 
-  // Handle Personal Info Form Submit
   const personalForm = document.getElementById('admin-personal-form');
   if (personalForm) {
     personalForm.addEventListener('submit', (e) => {
@@ -96,21 +86,19 @@ export function initAdminModal(onDataUpdateCallback) {
         role: document.getElementById('adm-role').value,
         availability: document.getElementById('adm-availability').value,
         bio: document.getElementById('adm-bio').value,
-        email: document.getElementById('adm-email').value,
+        emails: [document.getElementById('adm-email').value, "patelparth24483@gmail.com"],
         location: document.getElementById('adm-location').value,
         github: document.getElementById('adm-github').value,
-        linkedin: document.getElementById('adm-linkedin').value,
-        twitter: document.getElementById('adm-twitter').value
+        leetcode: document.getElementById('adm-leetcode').value,
+        phone: document.getElementById('adm-phone').value
       };
 
       savePortfolioData(currentData);
-      playSuccessSound();
-      showToast("Personal info updated successfully!");
+      showToast("Personal details updated successfully!");
       if (onDataUpdateCallback) onDataUpdateCallback(currentData);
     });
   }
 
-  // Render Skills Manager
   function renderAdminSkillsList(skills) {
     const container = document.getElementById('admin-skills-list');
     const badge = document.getElementById('skill-count-badge');
@@ -134,7 +122,6 @@ export function initAdminModal(onDataUpdateCallback) {
 
     if (window.lucide) window.lucide.createIcons();
 
-    // Event listeners for Delete & Edit
     container.querySelectorAll('.adm-delete-skill').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const idx = parseInt(e.currentTarget.getAttribute('data-index'), 10);
@@ -156,7 +143,7 @@ export function initAdminModal(onDataUpdateCallback) {
         if (newName === null) return;
         const newLevel = prompt("Proficiency Level (1-100%):", s.level);
         if (newLevel === null) return;
-        const newCat = prompt("Category (frontend / backend / creative / design):", s.category);
+        const newCat = prompt("Category (languages / frontend / backend / tools):", s.category);
 
         data.skills[idx] = {
           ...s,
@@ -172,14 +159,13 @@ export function initAdminModal(onDataUpdateCallback) {
     });
   }
 
-  // Add New Skill Button
   const addSkillBtn = document.getElementById('adm-add-skill-btn');
   if (addSkillBtn) {
     addSkillBtn.addEventListener('click', () => {
-      const name = prompt("Enter Skill Name (e.g. Next.js, Python, Figma):");
+      const name = prompt("Enter Skill Name (e.g. Docker, Next.js, C++):");
       if (!name) return;
       const level = prompt("Enter Proficiency % (e.g. 90):", "85");
-      const category = prompt("Select Category (frontend / backend / creative / design):", "frontend");
+      const category = prompt("Category (languages / frontend / backend / tools):", "frontend");
 
       const data = getPortfolioData();
       data.skills.push({
@@ -191,14 +177,12 @@ export function initAdminModal(onDataUpdateCallback) {
       });
 
       savePortfolioData(data);
-      playSuccessSound();
       showToast(`Added new skill: ${name}`);
       populateAdminForms();
       if (onDataUpdateCallback) onDataUpdateCallback(data);
     });
   }
 
-  // Render Projects Manager
   function renderAdminProjectsList(projects) {
     const container = document.getElementById('admin-projects-list');
     const badge = document.getElementById('project-count-badge');
@@ -233,40 +217,37 @@ export function initAdminModal(onDataUpdateCallback) {
     });
   }
 
-  // Add New Project Button
   const addProjectBtn = document.getElementById('adm-add-project-btn');
   if (addProjectBtn) {
     addProjectBtn.addEventListener('click', () => {
       const title = prompt("Project Title:");
       if (!title) return;
       const shortDesc = prompt("Short Description:");
-      const category = prompt("Category (webapps / creative):", "webapps");
-      const demoUrl = prompt("Live Demo URL (optional):", "https://example.com");
+      const category = prompt("Category (fullstack / frontend / dsa):", "fullstack");
+      const demoUrl = prompt("Live Demo URL:", "https://example.com");
 
       const data = getPortfolioData();
       data.projects.push({
         id: `proj-${Date.now()}`,
         title,
-        category: category || "webapps",
-        shortDesc: shortDesc || "Custom web project.",
+        category: category || "fullstack",
+        shortDesc: shortDesc || "Software engineering project.",
         fullDesc: shortDesc || "Detailed project case study.",
         image: "/images/project_ai_dashboard.jpg",
-        tags: ["JavaScript", "CSS3", "Web App"],
+        tags: ["JavaScript", "React.js", "Web App"],
         demoUrl,
-        githubUrl: "https://github.com",
-        metrics: "High Performance",
-        role: "Creator"
+        githubUrl: "https://github.com/parthpate79",
+        metrics: "Production Ready",
+        role: "Developer"
       });
 
       savePortfolioData(data);
-      playSuccessSound();
       showToast(`Added project: ${title}`);
       populateAdminForms();
       if (onDataUpdateCallback) onDataUpdateCallback(data);
     });
   }
 
-  // JSON Raw Mode Actions
   const applyJsonBtn = document.getElementById('save-json-btn');
   const copyJsonBtn = document.getElementById('copy-json-btn');
   const resetBtn = document.getElementById('reset-data-btn');
@@ -277,7 +258,6 @@ export function initAdminModal(onDataUpdateCallback) {
         const jsonText = document.getElementById('adm-json-textarea').value;
         const parsed = JSON.parse(jsonText);
         savePortfolioData(parsed);
-        playSuccessSound();
         showToast("Custom JSON applied successfully!");
         if (onDataUpdateCallback) onDataUpdateCallback(parsed);
       } catch (e) {
@@ -296,9 +276,9 @@ export function initAdminModal(onDataUpdateCallback) {
 
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
-      if (confirm("Reset all portfolio data back to original defaults?")) {
+      if (confirm("Reset all portfolio data back to official resume details?")) {
         const resetData = resetPortfolioData();
-        showToast("Reset to default portfolio content.");
+        showToast("Reset to official resume defaults.");
         populateAdminForms();
         if (onDataUpdateCallback) onDataUpdateCallback(resetData);
       }

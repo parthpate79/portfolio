@@ -1,25 +1,24 @@
 /**
  * PROJECTS SHOWCASE & CASE STUDY MODAL ENGINE
  */
-import { playClickSound } from './audio.js';
 
 let activeCategory = 'all';
 let projectsData = [];
 
 export function renderProjectsGrid(projects, category = 'all') {
-  projectsData = projects;
+  projectsData = projects || [];
   activeCategory = category;
   const container = document.getElementById('projects-grid-container');
   if (!container) return;
 
   const filtered = category === 'all' 
-    ? projects 
-    : projects.filter(p => p.category === category);
+    ? projectsData 
+    : projectsData.filter(p => p.category === category);
 
   if (filtered.length === 0) {
     container.innerHTML = `
-      <div class="glass-card p-8 text-center" style="grid-column: 1 / -1; padding: 48px;">
-        <p class="text-muted">No projects found in this category.</p>
+      <div class="glass-card p-8 text-center" style="grid-column: 1 / -1;">
+        <p class="text-muted">No projects found matching this category.</p>
       </div>
     `;
     return;
@@ -43,7 +42,7 @@ export function renderProjectsGrid(projects, category = 'all') {
           </button>
           <div class="flex gap-2">
             ${project.demoUrl ? `<a href="${project.demoUrl}" target="_blank" rel="noopener" class="icon-btn-sm" title="Live Demo"><i data-lucide="external-link"></i></a>` : ''}
-            ${project.githubUrl ? `<a href="${project.githubUrl}" target="_blank" rel="noopener" class="icon-btn-sm" title="View Source Code"><i data-lucide="github"></i></a>` : ''}
+            ${project.githubUrl ? `<a href="${project.githubUrl}" target="_blank" rel="noopener" class="icon-btn-sm" title="View GitHub Code"><i data-lucide="github"></i></a>` : ''}
           </div>
         </div>
       </div>
@@ -54,10 +53,8 @@ export function renderProjectsGrid(projects, category = 'all') {
     window.lucide.createIcons();
   }
 
-  // Attach event listeners for Case Study modal
   container.querySelectorAll('.open-case-study-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
-      playClickSound();
       const id = e.currentTarget.getAttribute('data-id');
       openCaseStudyModal(id);
     });
@@ -77,35 +74,35 @@ export function openCaseStudyModal(projectId) {
       <img src="${project.image}" alt="${project.title}" style="width:100%; height: 260px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border-glass);" />
       
       <div>
-        <span class="tag-badge" style="background: rgba(99, 102, 241, 0.2); color: var(--accent-secondary); margin-bottom: 8px; display: inline-block;">${project.role || 'Project Overview'}</span>
-        <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 8px;">${project.title}</h2>
-        <p style="color: var(--text-muted); font-size: 1.05rem;">${project.fullDesc}</p>
+        <span class="tag-badge-accent" style="margin-bottom: 8px; display: inline-block;">${project.role || 'Project Overview'}</span>
+        <h2 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 8px;">${project.title}</h2>
+        <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.6;">${project.fullDesc}</p>
       </div>
 
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: rgba(0,0,0,0.3); padding: 16px; border-radius: 12px; border: 1px solid var(--border-glass);">
         <div>
           <span style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase;">Key Metrics / Impact</span>
-          <p style="font-weight: 700; color: var(--accent-secondary);">${project.metrics || '60 FPS Performance'}</p>
+          <p style="font-weight: 700; color: var(--accent-secondary);">${project.metrics || 'Production Deployed'}</p>
         </div>
         <div>
           <span style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase;">My Role</span>
-          <p style="font-weight: 700;">${project.role || 'Lead Engineer'}</p>
+          <p style="font-weight: 700;">${project.role || 'Software Developer'}</p>
         </div>
       </div>
 
       <div>
-        <h4 style="font-weight: 700; margin-bottom: 6px;">Key Technical Challenge</h4>
-        <p style="color: var(--text-muted); font-size: 0.95rem;">${project.challenge || 'High performance real-time visual updates.'}</p>
+        <h4 style="font-weight: 700; margin-bottom: 6px;">Technical Challenge</h4>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">${project.challenge || 'Full stack architectural implementation.'}</p>
       </div>
 
       <div>
         <h4 style="font-weight: 700; margin-bottom: 6px;">Engineering Solution</h4>
-        <p style="color: var(--text-muted); font-size: 0.95rem;">${project.solution || 'Modular component architecture with optimized render cycles.'}</p>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">${project.solution || 'Modular component structure with REST APIs and database models.'}</p>
       </div>
 
-      <div style="display: flex; gap: 12px; margin-top: 10px;">
-        ${project.demoUrl ? `<a href="${project.demoUrl}" target="_blank" rel="noopener" class="btn btn-primary"><i data-lucide="external-link"></i> Launch Live Demo</a>` : ''}
-        ${project.githubUrl ? `<a href="${project.githubUrl}" target="_blank" rel="noopener" class="btn btn-secondary"><i data-lucide="github"></i> View Code Repository</a>` : ''}
+      <div style="display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap;">
+        ${project.demoUrl ? `<a href="${project.demoUrl}" target="_blank" rel="noopener" class="btn btn-primary"><i data-lucide="external-link"></i> Launch Live App</a>` : ''}
+        ${project.githubUrl ? `<a href="${project.githubUrl}" target="_blank" rel="noopener" class="btn btn-secondary"><i data-lucide="github"></i> View GitHub Code</a>` : ''}
       </div>
     </div>
   `;
@@ -123,7 +120,6 @@ export function initProjectFilters(projects) {
 
   bar.querySelectorAll('.project-tab').forEach(tab => {
     tab.addEventListener('click', (e) => {
-      playClickSound();
       bar.querySelectorAll('.project-tab').forEach(t => t.classList.remove('active'));
       e.target.classList.add('active');
       const cat = e.target.getAttribute('data-proj-cat');

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Parth Patel | Creative Developer & UI/UX Architect Portfolio</title>
-  <meta name="description" content="State-of-the-art interactive creative portfolio featuring WebGL canvas art, glassmorphic UI design, interactive case studies, and live developer playground." />
+  <title>Parth Patel | Software Developer & ICT Undergraduate Portfolio</title>
+  <meta name="description" content="Official portfolio of Parth Patel, B.Tech ICT student at Pandit Deendayal Energy University (PDEU). Software developer with experience in C++, JavaScript, React.js, MERN stack, and 150+ LeetCode solutions." />
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,8 +24,8 @@
   <header class="navbar-header" id="header">
     <div class="navbar-container">
       <a href="#hero" class="brand-logo">
-        <span class="logo-icon"><i data-lucide="sparkles"></i></span>
-        <span class="logo-text" id="header-brand-name">Parth Patel</span>
+        <span class="logo-icon"><i data-lucide="code-2"></i></span>
+        <span class="logo-text">Parth Patel</span>
         <span class="logo-dot"></span>
       </a>
 
@@ -34,41 +34,13 @@
         <a href="#about" class="nav-link"><i data-lucide="user"></i> About</a>
         <a href="#skills" class="nav-link"><i data-lucide="cpu"></i> Skills</a>
         <a href="#projects" class="nav-link"><i data-lucide="folder-git-2"></i> Projects</a>
-        <a href="#playground" class="nav-link"><i data-lucide="gamepad-2"></i> Lab</a>
         <a href="#experience" class="nav-link"><i data-lucide="briefcase"></i> Experience</a>
+        <a href="#education" class="nav-link"><i data-lucide="graduation-cap"></i> Education</a>
         <a href="#contact" class="nav-link"><i data-lucide="send"></i> Contact</a>
       </nav>
 
       <!-- Right Action Controls -->
       <div class="header-actions">
-        <!-- Audio Synth Sound Toggle -->
-        <button id="sound-toggle-btn" class="action-badge" title="Toggle UI Sound Effects">
-          <i data-lucide="volume-x" id="sound-icon"></i>
-          <span class="badge-text" id="sound-text">Audio OFF</span>
-        </button>
-
-        <!-- Theme Dropdown Selector -->
-        <div class="theme-select-wrapper">
-          <i data-lucide="palette" class="theme-icon"></i>
-          <select id="theme-selector" class="theme-select">
-            <option value="cyberpunk">Cyberpunk Neon</option>
-            <option value="emerald">Emerald Matrix</option>
-            <option value="sunset">Sunset Glow</option>
-            <option value="deepspace">Deep Space</option>
-          </select>
-        </div>
-
-        <!-- Quick Data Manager Trigger Button -->
-        <button id="open-admin-btn" class="btn btn-outline-sm edit-data-btn" title="Live update your skills and projects anytime!">
-          <i data-lucide="edit-3"></i> <span>Manage Content</span>
-        </button>
-
-        <!-- Command Palette Trigger -->
-        <button id="cmd-palette-btn" class="cmd-shortcut-btn" title="Open Command Search (Ctrl + K)">
-          <i data-lucide="search"></i>
-          <kbd>Ctrl K</kbd>
-        </button>
-
         <!-- Mobile Drawer Toggle -->
         <button id="mobile-menu-toggle" class="mobile-toggle-btn" aria-label="Toggle Menu">
           <i data-lucide="menu"></i>
@@ -80,17 +52,16 @@
   <!-- Mobile Drawer Overlay -->
   <div id="mobile-drawer" class="mobile-drawer">
     <div class="drawer-header">
-      <span class="logo-text">Navigation</span>
+      <span class="logo-text">Parth Patel</span>
       <button id="close-drawer-btn" class="icon-btn"><i data-lucide="x"></i></button>
     </div>
     <nav class="drawer-links">
       <a href="#about" class="drawer-link"><i data-lucide="user"></i> About</a>
       <a href="#skills" class="drawer-link"><i data-lucide="cpu"></i> Skills Matrix</a>
-      <a href="#projects" class="drawer-link"><i data-lucide="folder-git-2"></i> Showcase Projects</a>
-      <a href="#playground" class="drawer-link"><i data-lucide="gamepad-2"></i> Creative Lab</a>
-      <a href="#experience" class="drawer-link"><i data-lucide="briefcase"></i> Experience Timeline</a>
+      <a href="#projects" class="drawer-link"><i data-lucide="folder-git-2"></i> Projects</a>
+      <a href="#experience" class="drawer-link"><i data-lucide="briefcase"></i> Internships</a>
+      <a href="#education" class="drawer-link"><i data-lucide="graduation-cap"></i> Education</a>
       <a href="#contact" class="drawer-link"><i data-lucide="send"></i> Contact Me</a>
-      <button id="mobile-edit-btn" class="btn btn-primary w-full mt-4"><i data-lucide="edit-3"></i> Manage Content</button>
     </nav>
   </div>
 
@@ -102,38 +73,51 @@
         <div class="hero-content">
           <div class="status-pill">
             <span class="status-pulse"></span>
-            <span id="hero-availability">Available for Freelance & High-Impact Roles</span>
+            <span>B.Tech ICT Student @ PDEU • 150+ LeetCode Solved</span>
           </div>
 
           <h1 class="hero-title">
-            Hi, I'm <span class="gradient-text" id="hero-name">Parth Patel</span>
+            Hi, I'm <span class="gradient-text">Parth Patel</span>
           </h1>
 
-          <div class="typing-container">
-            <span class="typing-prefix">I design & build</span>
-            <span id="typed-text" class="typed-text"></span>
-            <span class="cursor-blink">|</span>
-          </div>
+          <h2 class="hero-subtitle">
+            Full-Stack MERN Developer & C++ Programmer
+          </h2>
 
-          <p class="hero-bio" id="hero-bio">
-            Crafting digital experiences at the intersection of aesthetic design, interactive WebGL canvas, and ultra-high-performance web architecture.
+          <p class="hero-bio">
+            Software Developer with hands-on experience in C++, JavaScript, React.js, and the MERN Stack, with a strong foundation in Data Structures and Algorithms. Built and deployed full-stack web applications and solved 150+ LeetCode problems.
           </p>
 
           <div class="hero-cta-group">
             <a href="#projects" class="btn btn-primary btn-glow">
-              <i data-lucide="sparkles"></i> Explore Showcase Works
+              <i data-lucide="folder-git-2"></i> View Deployed Projects
             </a>
-            <a href="#contact" class="btn btn-secondary">
-              <i data-lucide="send"></i> Get In Touch
+            <a href="https://leetcode.com/u/parthpatel79_/" target="_blank" rel="noopener" class="btn btn-secondary">
+              <i data-lucide="code-2"></i> LeetCode Profile
             </a>
-            <button id="hero-edit-trigger" class="btn btn-outline" title="Instant live update skills and details">
-              <i data-lucide="sliders"></i> Edit Portfolio Data
-            </button>
+            <a href="#contact" class="btn btn-outline">
+              <i data-lucide="send"></i> Contact Me
+            </a>
           </div>
 
           <!-- Hero Stats Bar -->
-          <div class="hero-stats-grid" id="hero-stats-container">
-            <!-- Rendered dynamically -->
+          <div class="hero-stats-grid">
+            <div class="stat-item">
+              <h3>150+</h3>
+              <p>LeetCode Solved</p>
+            </div>
+            <div class="stat-item">
+              <h3>7.78</h3>
+              <p>PDEU CGPA</p>
+            </div>
+            <div class="stat-item">
+              <h3>84%</h3>
+              <p>NPTEL IIT Score</p>
+            </div>
+            <div class="stat-item">
+              <h3>MERN</h3>
+              <p>& C++ Focus</p>
+            </div>
           </div>
         </div>
 
@@ -141,19 +125,19 @@
           <div class="avatar-frame-wrapper">
             <div class="avatar-ring-glow"></div>
             <div class="avatar-inner">
-              <img id="hero-avatar-img" src="dist/images/hero_avatar.png" alt="Profile Portrait" class="hero-avatar-image" />
+              <img src="/images/parth_patel.jpg" alt="Parth Patel Profile Photo" class="hero-avatar-image" />
             </div>
             <div class="floating-tech-badge badge-1">
-              <i data-lucide="code-2"></i>
-              <span>Full Stack</span>
+              <i data-lucide="server"></i>
+              <span>MERN Stack</span>
             </div>
             <div class="floating-tech-badge badge-2">
-              <i data-lucide="box"></i>
-              <span>3D / WebGL</span>
+              <i data-lucide="code-2"></i>
+              <span>C++ & DSA</span>
             </div>
             <div class="floating-tech-badge badge-3">
-              <i data-lucide="layers"></i>
-              <span>UI Architect</span>
+              <i data-lucide="graduation-cap"></i>
+              <span>PDEU ICT</span>
             </div>
           </div>
         </div>
@@ -161,44 +145,74 @@
       </div>
     </section>
 
-    <!-- ABOUT & SKILLS SECTION -->
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section-padding alt-bg">
+      <div class="container">
+        
+        <div class="section-header center">
+          <span class="section-badge"><i data-lucide="user"></i> ABOUT ME</span>
+          <h2 class="section-title">Professional <span class="gradient-text">Summary</span></h2>
+          <p class="section-subtitle">
+            Pursuing B.Tech in Information and Communications Technology at Pandit Deendayal Energy University (PDEU), combining computer science fundamentals with practical full-stack software development.
+          </p>
+        </div>
+
+        <div class="about-cards-grid">
+          <div class="glass-card feature-card">
+            <div class="card-badge-header">
+              <span class="tag-badge-accent">Education</span>
+            </div>
+            <h3 class="card-heading">Pandit Deendayal Energy University</h3>
+            <p class="card-subheading">B.Tech in ICT (2023 - 2027) • School Of Technology</p>
+            <p class="card-highlight">Current Academic CGPA: <strong>7.78 / 10</strong></p>
+          </div>
+
+          <div class="glass-card feature-card">
+            <div class="card-badge-header">
+              <span class="tag-badge-accent">Software Internship</span>
+            </div>
+            <h3 class="card-heading">Techmicra IT Solutions</h3>
+            <p class="card-subheading">MERN Stack Software Intern (15 May 2026 - 15 Jul 2026)</p>
+            <p class="card-highlight">Full-stack React.js, Express.js & MongoDB REST API Development</p>
+          </div>
+
+          <div class="glass-card feature-card">
+            <div class="card-badge-header">
+              <span class="tag-badge-accent">IIT Certification</span>
+            </div>
+            <h3 class="card-heading">NPTEL IIT Bombay Certification</h3>
+            <p class="card-subheading">Funded by MoE, Govt. of India</p>
+            <p class="card-highlight">Score: <strong>84 / 100</strong> (Incubation & Entrepreneurship)</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SKILLS MATRIX SECTION -->
     <section id="skills" class="section-padding">
       <div class="container">
         
         <div class="section-header center">
-          <span class="section-badge"><i data-lucide="cpu"></i> TECHNICAL PROFICIENCY</span>
-          <h2 class="section-title">Interactive <span class="gradient-text">Skill Matrix</span></h2>
+          <span class="section-badge"><i data-lucide="cpu"></i> SKILLS & COMPETENCIES</span>
+          <h2 class="section-title">Technical <span class="gradient-text">Skills Matrix</span></h2>
           <p class="section-subtitle">
-            Explore my core competencies across software engineering, creative technology, and interface architecture.
+            Languages, frameworks, database systems, and software engineering tools mastered through coursework, internship, and project builds.
           </p>
         </div>
 
         <!-- Skill Filters Bar -->
         <div class="skills-filter-bar" id="skill-filter-bar">
           <button class="filter-tab active" data-skill-cat="all">All Skills</button>
-          <button class="filter-tab" data-skill-cat="frontend">Frontend & UI</button>
-          <button class="filter-tab" data-skill-cat="backend">Backend & DB</button>
-          <button class="filter-tab" data-skill-cat="creative">Creative Tech & 3D</button>
-          <button class="filter-tab" data-skill-cat="design">Design & Architecture</button>
+          <button class="filter-tab" data-skill-cat="languages">C++ & Languages</button>
+          <button class="filter-tab" data-skill-cat="frontend">Frontend Development</button>
+          <button class="filter-tab" data-skill-cat="backend">Backend & Database</button>
+          <button class="filter-tab" data-skill-cat="tools">Tools & Platforms</button>
         </div>
 
         <!-- Skills Grid Container -->
         <div class="skills-grid" id="skills-grid-container">
           <!-- Rendered dynamically -->
-        </div>
-
-        <!-- Quick Add Skill Banner -->
-        <div class="quick-add-banner">
-          <div class="banner-info">
-            <i data-lucide="plus-circle" class="banner-icon"></i>
-            <div>
-              <h4>Want to add a new skill to your portfolio anytime?</h4>
-              <p>Click below to update your skill matrix live with custom percentages and category tags.</p>
-            </div>
-          </div>
-          <button id="add-skill-quick-btn" class="btn btn-secondary-sm">
-            <i data-lucide="plus"></i> Add New Skill
-          </button>
         </div>
 
       </div>
@@ -209,144 +223,233 @@
       <div class="container">
 
         <div class="section-header">
-          <span class="section-badge"><i data-lucide="folder-git-2"></i> FEATURED WORK</span>
-          <h2 class="section-title">Showcase <span class="gradient-text">Projects</span></h2>
+          <span class="section-badge"><i data-lucide="folder-git-2"></i> FEATURED PROJECTS</span>
+          <h2 class="section-title">Deployed <span class="gradient-text">Projects</span></h2>
           <p class="section-subtitle">
-            A curated collection of web applications, WebGL visualizers, and digital design platforms.
+            Full-stack web platforms and interactive applications built with the MERN stack, Vite, C++, and modern web tools.
           </p>
         </div>
 
-        <!-- Project Filter Tabs -->
+        <!-- Project Filter Tabs (DSA Removed!) -->
         <div class="projects-filter-bar" id="project-filter-bar">
-          <button class="project-tab active" data-proj-cat="all">All Works</button>
-          <button class="project-tab" data-proj-cat="webapps">Web Applications</button>
-          <button class="project-tab" data-proj-cat="creative">Creative Tech & 3D</button>
+          <button class="project-tab active" data-proj-cat="all">All Projects</button>
+          <button class="project-tab" data-proj-cat="fullstack">Full-Stack MERN</button>
+          <button class="project-tab" data-proj-cat="frontend">Frontend Web</button>
         </div>
 
         <!-- Projects Grid -->
-        <div class="projects-grid" id="projects-grid-container">
-          <!-- Rendered dynamically -->
+        <div class="projects-grid">
+          
+          <!-- Project 1: CAR RENTAL -->
+          <article class="glass-card project-card" data-proj-cat="fullstack">
+            <div class="project-thumb-wrapper">
+              <img src="/images/project_ai_dashboard.jpg" alt="CAR-RENTAL Platform" class="project-thumb" />
+            </div>
+            <div class="project-card-body">
+              <div class="project-tags">
+                <span class="tag-badge">MERN Stack</span>
+                <span class="tag-badge">MongoDB</span>
+                <span class="tag-badge">React.js</span>
+                <span class="tag-badge">Express.js</span>
+                <span class="tag-badge">REST API</span>
+                <span class="tag-badge">Authentication</span>
+              </div>
+              <h3 class="project-title">CAR-RENTAL Platform</h3>
+              <p class="project-desc">
+                Full-stack car rental platform with user authentication, vehicle browsing, booking management, and an admin approval listing dashboard.
+              </p>
+              
+              <div class="project-actions">
+                <button class="btn btn-outline-sm open-case-study-btn" data-project-key="car-rental-system">
+                  <i data-lucide="book-open"></i> Case Study
+                </button>
+                <a href="https://car-rental-system-phi-one.vercel.app/login" target="_blank" rel="noopener" class="btn btn-primary-sm">
+                  <i data-lucide="external-link"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: PORTFOLIO -->
+          <article class="glass-card project-card" data-proj-cat="frontend">
+            <div class="project-thumb-wrapper">
+              <img src="/images/project_3d_spatial.jpg" alt="Interactive Portfolio Frontend" class="project-thumb" />
+            </div>
+            <div class="project-card-body">
+              <div class="project-tags">
+                <span class="tag-badge">HTML5</span>
+                <span class="tag-badge">CSS3</span>
+                <span class="tag-badge">JavaScript (ES6+)</span>
+                <span class="tag-badge">Vite</span>
+                <span class="tag-badge">Interactive UI</span>
+                <span class="tag-badge">Vercel</span>
+              </div>
+              <h3 class="project-title">Interactive Portfolio (Frontend)</h3>
+              <p class="project-desc">
+                Built and deployed a responsive personal portfolio showcasing software projects, skill proficiency, internship experience, and academic background.
+              </p>
+              
+              <div class="project-actions">
+                <button class="btn btn-outline-sm open-case-study-btn" data-project-key="portfolio-frontend">
+                  <i data-lucide="book-open"></i> Case Study
+                </button>
+                <a href="https://portfolio-zeta-sepia-fm3mqmj9rg.vercel.app/#contact" target="_blank" rel="noopener" class="btn btn-primary-sm">
+                  <i data-lucide="external-link"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
         </div>
 
       </div>
     </section>
 
-    <!-- CREATIVE PLAYGROUND LAB -->
-    <section id="playground" class="section-padding">
-      <div class="container">
-
-        <div class="section-header center">
-          <span class="section-badge"><i data-lucide="gamepad-2"></i> INTERACTIVE LAB</span>
-          <h2 class="section-title">Creative <span class="gradient-text">Playground</span></h2>
-          <p class="section-subtitle">
-            Interact with live generative canvas art algorithms and play synth sound patterns right inside your browser!
-          </p>
-        </div>
-
-        <div class="playground-layout">
-          <!-- Generative Canvas Studio -->
-          <div class="glass-card playground-card">
-            <div class="card-header-bar">
-              <div class="card-title-group">
-                <i data-lucide="sparkles" class="icon-accent"></i>
-                <h3>Generative Particle Canvas Studio</h3>
-              </div>
-              <button id="export-canvas-btn" class="btn btn-outline-sm">
-                <i data-lucide="download"></i> Save Image (.PNG)
-              </button>
-            </div>
-
-            <div class="canvas-preview-container">
-              <canvas id="playground-canvas"></canvas>
-            </div>
-
-            <!-- Controls Panel -->
-            <div class="playground-controls-grid">
-              <div class="control-group">
-                <label>Particle Density: <span id="val-count">120</span></label>
-                <input type="range" id="ctrl-count" min="30" max="300" value="120" />
-              </div>
-
-              <div class="control-group">
-                <label>Motion Velocity: <span id="val-speed">1.5x</span></label>
-                <input type="range" id="ctrl-speed" min="1" max="5" step="0.5" value="1.5" />
-              </div>
-
-              <div class="control-group">
-                <label>Color Palette</label>
-                <select id="ctrl-palette" class="control-select">
-                  <option value="neon">Neon Cyberpunk</option>
-                  <option value="emerald">Emerald Matrix</option>
-                  <option value="sunset">Sunset Gold</option>
-                  <option value="cosmic">Cosmic Blue</option>
-                </select>
-              </div>
-
-              <div class="control-group">
-                <label>Vortex Spin Rate</label>
-                <input type="range" id="ctrl-spin" min="0" max="10" value="2" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Web Audio Synth Synthesizer -->
-          <div class="glass-card playground-card audio-synth-card">
-            <div class="card-header-bar">
-              <div class="card-title-group">
-                <i data-lucide="music" class="icon-accent"></i>
-                <h3>Web Audio Synthesizer Pad</h3>
-              </div>
-              <span class="status-tag">Live Synth Engine</span>
-            </div>
-
-            <p class="synth-desc">
-              Click the audio pads below or press keys 1-6 to synthesize retro-futuristic sound notes!
-            </p>
-
-            <div class="synth-pads-grid">
-              <button class="synth-pad" data-freq="261.63" data-note="C4"><span>C4</span><kbd>1</kbd></button>
-              <button class="synth-pad" data-freq="329.63" data-note="E4"><span>E4</span><kbd>2</kbd></button>
-              <button class="synth-pad" data-freq="392.00" data-note="G4"><span>G4</span><kbd>3</kbd></button>
-              <button class="synth-pad" data-freq="493.88" data-note="B4"><span>B4</span><kbd>4</kbd></button>
-              <button class="synth-pad" data-freq="523.25" data-note="C5"><span>C5</span><kbd>5</kbd></button>
-              <button class="synth-pad" data-freq="659.25" data-note="E5"><span>E5</span><kbd>6</kbd></button>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- EXPERIENCE TIMELINE -->
-    <section id="experience" class="section-padding alt-bg">
+    <!-- INTERNSHIP & EXPERIENCE SECTION (HARDCODED IN HTML) -->
+    <section id="experience" class="section-padding">
       <div class="container">
 
         <div class="section-header">
-          <span class="section-badge"><i data-lucide="briefcase"></i> CAREER PATH</span>
-          <h2 class="section-title">Work <span class="gradient-text">Experience</span></h2>
-          <p class="section-subtitle">
-            A journey through my software engineering roles, key achievements, and impact.
-          </p>
+          <span class="section-badge"><i data-lucide="briefcase"></i> WORK EXPERIENCE</span>
+          <h2 class="section-title">Software <span class="gradient-text">Internship</span></h2>
+          <p class="section-subtitle">Professional hands-on software development experience.</p>
         </div>
 
-        <div class="experience-timeline" id="experience-timeline-container">
-          <!-- Rendered dynamically -->
+        <div class="experience-timeline">
+          <div class="glass-card timeline-card">
+            <div class="timeline-header">
+              <h3 class="timeline-role">MERN Stack Intern</h3>
+              <span class="timeline-period">15 May 2026 - 15 Jul 2026</span>
+            </div>
+            <div class="timeline-company">Techmicra IT Solutions • Software Department • Gujarat, India</div>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 16px;">
+              Developed full-stack web applications using MongoDB, Express.js, React.js, and Node.js. Gained hands-on experience with REST APIs, authentication, CRUD operations, Redux, React Hooks, and MVC architecture.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="tag-badge" style="background: rgba(99, 102, 241, 0.15); color: var(--accent-secondary);">Express.js</span>
+              <span class="tag-badge" style="background: rgba(99, 102, 241, 0.15); color: var(--accent-secondary);">JavaScript</span>
+              <span class="tag-badge" style="background: rgba(99, 102, 241, 0.15); color: var(--accent-secondary);">MERN Stack</span>
+              <span class="tag-badge" style="background: rgba(99, 102, 241, 0.15); color: var(--accent-secondary);">HTML / CSS</span>
+              <span class="tag-badge" style="background: rgba(99, 102, 241, 0.15); color: var(--accent-secondary);">MongoDB</span>
+              <span class="tag-badge" style="background: rgba(99, 102, 241, 0.15); color: var(--accent-secondary);">React.js</span>
+              <span class="tag-badge" style="background: rgba(99, 102, 241, 0.15); color: var(--accent-secondary);">Node.js</span>
+              <span class="tag-badge" style="background: rgba(99, 102, 241, 0.15); color: var(--accent-secondary);">Git</span>
+            </div>
+          </div>
         </div>
 
       </div>
     </section>
 
-    <!-- TESTIMONIALS SECTION -->
-    <section id="testimonials" class="section-padding">
+    <!-- ACADEMIC EDUCATION SECTION (HARDCODED IN HTML) -->
+    <section id="education" class="section-padding alt-bg">
       <div class="container">
 
-        <div class="section-header center">
-          <span class="section-badge"><i data-lucide="message-square"></i> ENDORSEMENTS</span>
-          <h2 class="section-title">Client <span class="gradient-text">Recommendations</span></h2>
+        <div class="section-header">
+          <span class="section-badge"><i data-lucide="graduation-cap"></i> ACADEMIC BACKGROUND</span>
+          <h2 class="section-title">Education & <span class="gradient-text">Qualifications</span></h2>
+          <p class="section-subtitle">Academic qualifications from university down to secondary schooling.</p>
         </div>
 
-        <div class="testimonials-grid" id="testimonials-grid-container">
-          <!-- Rendered dynamically -->
+        <div class="education-grid">
+          
+          <!-- College -->
+          <div class="glass-card feature-card">
+            <div class="card-badge-header flex items-center justify-between">
+              <span class="tag-badge-accent">2023 - 2027</span>
+              <span style="font-size: 0.8rem; color: var(--text-dim);">Gandhinagar, Gujarat</span>
+            </div>
+            <h3 class="card-heading">Pandit Deendayal Energy University (PDEU)</h3>
+            <p class="card-subheading">B.Tech. - Information and Communications Technology • School Of Technology</p>
+            <p class="card-highlight">CGPA: 7.78 / 10</p>
+          </div>
+
+          <!-- 12th -->
+          <div class="glass-card feature-card">
+            <div class="card-badge-header flex items-center justify-between">
+              <span class="tag-badge-accent">2023</span>
+              <span style="font-size: 0.8rem; color: var(--text-dim);">Bhavnagar, Gujarat</span>
+            </div>
+            <h3 class="card-heading">Sardar Patel School, Bhavnagar</h3>
+            <p class="card-subheading">12th Standard (Higher Secondary) • GSEB Board</p>
+            <p class="card-highlight">Percentage: 51.53 / 100</p>
+          </div>
+
+          <!-- 10th -->
+          <div class="glass-card feature-card">
+            <div class="card-badge-header flex items-center justify-between">
+              <span class="tag-badge-accent">2021</span>
+              <span style="font-size: 0.8rem; color: var(--text-dim);">Godhra, Gujarat</span>
+            </div>
+            <h3 class="card-heading">Nalanda, Godhra</h3>
+            <p class="card-subheading">10th Standard (Secondary) • GSEB Board</p>
+            <p class="card-highlight">Percentage: 92.33 / 100</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS & CODING PROFILES -->
+    <section id="certifications" class="section-padding">
+      <div class="container">
+
+        <div class="certifications-grid">
+          
+          <!-- NPTEL Certification -->
+          <div class="glass-card feature-card">
+            <div class="card-badge-header">
+              <span class="tag-badge-accent">NPTEL Certification</span>
+            </div>
+            <h3 class="card-heading">IIT Bombay & MoE Govt. of India</h3>
+            <p class="card-subheading">Subject: Understanding Incubation and Entrepreneurship</p>
+            <p class="card-highlight">Aggregate Score: 84 / 100</p>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 8px;">
+              Gained practical insights into startup incubation, business model development, entrepreneurship, and venture creation.
+            </p>
+          </div>
+
+          <!-- LeetCode DSA Highlight -->
+          <div class="glass-card feature-card">
+            <div class="card-badge-header">
+              <span class="tag-badge-accent">Competitive Programming</span>
+            </div>
+            <h3 class="card-heading">LeetCode Problem Solving</h3>
+            <p class="card-subheading">Core Focus: Data Structures & Algorithms in C++</p>
+            <p class="card-highlight">150+ Algorithmic Problems Solved</p>
+            <div style="margin-top: 14px;">
+              <a href="https://leetcode.com/u/parthpatel79_/" target="_blank" rel="noopener" class="btn btn-outline-sm">
+                <i data-lucide="code-2"></i> Visit LeetCode Profile
+              </a>
+            </div>
+          </div>
+
+          <!-- Languages & Hobbies -->
+          <div class="glass-card feature-card">
+            <div class="card-badge-header">
+              <span class="tag-badge-accent">Languages & Interests</span>
+            </div>
+            
+            <div class="mb-3">
+              <span style="font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; display:block; margin-bottom: 6px;">Languages Spoken</span>
+              <div class="flex gap-2">
+                <span class="tag-badge">Gujarati</span>
+                <span class="tag-badge">Hindi</span>
+                <span class="tag-badge">English</span>
+              </div>
+            </div>
+
+            <div>
+              <span style="font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; display:block; margin-bottom: 6px;">Personal Hobbies & Interests</span>
+              <div class="flex flex-wrap gap-2">
+                <span class="tag-badge">Listening to Music</span>
+                <span class="tag-badge">Travelling</span>
+                <span class="tag-badge">Solving Math Problems</span>
+              </div>
+            </div>
+          </div>
+
         </div>
 
       </div>
@@ -360,52 +463,50 @@
           <div class="contact-grid">
 
             <div class="contact-info-side">
-              <span class="section-badge"><i data-lucide="send"></i> GET IN TOUCH</span>
-              <h2 class="contact-title">Let's build something <span class="gradient-text">extraordinary</span> together.</h2>
+              <span class="section-badge"><i data-lucide="send"></i> CONNECT WITH ME</span>
+              <h2 class="contact-title">Let's connect & <span class="gradient-text">collaborate</span></h2>
               <p class="contact-lead">
-                Have a project in mind, need a custom web experience, or want to discuss full-time/freelance opportunities?
+                I am actively seeking software engineering internship and full-time opportunities. Feel free to reach out via email, phone, or social profiles!
               </p>
 
               <div class="contact-method-list">
                 <div class="contact-method-item">
-                  <div class="method-icon"><i data-lucide="mail"></i></div>
-                  <div>
-                    <span class="method-label">Direct Email</span>
-                    <a href="mailto:alex.rivers.dev@example.com" id="contact-email-link" class="method-value">alex.rivers.dev@example.com</a>
-                  </div>
-                  <button id="copy-email-btn" class="icon-btn-sm" title="Copy Email">
-                    <i data-lucide="copy"></i>
-                  </button>
-                </div>
-
-                <div class="contact-method-item">
-                  <div class="method-icon"><i data-lucide="map-pin"></i></div>
-                  <div>
-                    <span class="method-label">Location & Timezone</span>
-                    <span id="contact-location-text" class="method-value">San Francisco, CA (UTC-7)</span>
+                  <span class="method-label">Personal Email</span>
+                  <div class="flex items-center gap-2">
+                    <a href="mailto:patelparth24483@gmail.com" id="contact-email-link" class="method-value">patelparth24483@gmail.com</a>
+                    <button id="copy-email-btn" class="icon-btn-sm" title="Copy Email">
+                      <i data-lucide="copy"></i>
+                    </button>
                   </div>
                 </div>
 
                 <div class="contact-method-item">
-                  <div class="method-icon"><i data-lucide="clock"></i></div>
-                  <div>
-                    <span class="method-label">Current Local Time</span>
-                    <span id="local-time-clock" class="method-value text-accent">--:--:-- PM</span>
-                  </div>
+                  <span class="method-label">College Email</span>
+                  <a href="mailto:23bit127@sot.pdpu.ac.in" class="method-value">23bit127@sot.pdpu.ac.in</a>
+                </div>
+
+                <div class="contact-method-item">
+                  <span class="method-label">Phone Numbers</span>
+                  <span class="method-value">+91 7623820601 / +91 9879971696</span>
+                </div>
+
+                <div class="contact-method-item">
+                  <span class="method-label">Address</span>
+                  <span class="method-value">Godhra, Gujarat, India - 389001</span>
                 </div>
               </div>
 
               <!-- Social Links -->
               <div class="social-links-grid">
-                <a href="https://github.com" target="_blank" rel="noopener" class="social-btn"><i data-lucide="github"></i> GitHub</a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-btn"><i data-lucide="linkedin"></i> LinkedIn</a>
-                <a href="https://twitter.com" target="_blank" rel="noopener" class="social-btn"><i data-lucide="twitter"></i> Twitter</a>
+                <a href="https://github.com/parthpate79" target="_blank" rel="noopener" class="social-btn"><i data-lucide="github"></i> GitHub</a>
+                <a href="https://leetcode.com/u/parthpatel79_/" target="_blank" rel="noopener" class="social-btn"><i data-lucide="code-2"></i> LeetCode</a>
+                <a href="https://wa.me/917623820601" target="_blank" rel="noopener" class="social-btn"><i data-lucide="message-circle"></i> WhatsApp</a>
               </div>
             </div>
 
-            <!-- Interactive Form -->
+            <!-- Interactive Contact Form -->
             <form id="contact-form" class="contact-form-side">
-              <h3>Send Message</h3>
+              <h3>Send a Message</h3>
               
               <div class="form-group">
                 <label for="form-name">Your Name</label>
@@ -418,21 +519,12 @@
               </div>
 
               <div class="form-group">
-                <label>Estimated Project Scope / Budget</label>
-                <div class="budget-options">
-                  <button type="button" class="budget-chip active" data-budget="< $5k">&lt; $5k</button>
-                  <button type="button" class="budget-chip" data-budget="$5k - $15k">$5k - $15k</button>
-                  <button type="button" class="budget-chip" data-budget="$15k+">$15k+</button>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="form-message">Project Details / Message</label>
-                <textarea id="form-message" rows="4" placeholder="Tell me about your goals, timelines, or questions..." required></textarea>
+                <label for="form-message">Message / Opportunity Details</label>
+                <textarea id="form-message" rows="4" placeholder="Hello Parth, I would like to discuss..." required></textarea>
               </div>
 
               <button type="submit" class="btn btn-primary w-full btn-glow">
-                <i data-lucide="send"></i> Send Project Inquiry
+                <i data-lucide="send"></i> Send Message
               </button>
             </form>
 
@@ -447,7 +539,7 @@
   <footer class="site-footer">
     <div class="container footer-container">
       <div class="footer-left">
-        <span class="gradient-text font-bold" id="footer-name">Parth Patel</span> &copy; <span id="footer-year">2026</span> — Designed & Built with passion.
+        <span class="gradient-text font-bold">Parth Patel</span> &copy; <span id="footer-year">2026</span> — B.Tech ICT Student @ PDEU.
       </div>
 
       <div class="footer-right">
@@ -458,153 +550,14 @@
     </div>
   </footer>
 
-  <!-- ========================================== -->
-  <!-- MODALS & OVERLAYS                          -->
-  <!-- ========================================== -->
-
   <!-- CASE STUDY MODAL -->
   <div id="case-study-modal" class="modal-overlay">
     <div class="modal-card glass-card">
       <button class="modal-close-btn" id="close-modal-btn"><i data-lucide="x"></i></button>
-      <div class="modal-body" id="case-study-content">
-        <!-- Rendered dynamically -->
-      </div>
+      <div class="modal-body" id="case-study-content"></div>
     </div>
   </div>
 
-  <!-- LIVE PORTFOLIO CONTENT MANAGER MODAL (User Edit Day-by-Day) -->
-  <div id="admin-modal" class="modal-overlay">
-    <div class="modal-card glass-card admin-modal-card">
-      <div class="modal-header-bar">
-        <div class="modal-title-group">
-          <i data-lucide="sliders" class="icon-accent"></i>
-          <h3>Live Portfolio Content Manager</h3>
-        </div>
-        <button class="modal-close-btn" id="close-admin-btn"><i data-lucide="x"></i></button>
-      </div>
-
-      <div class="admin-tab-bar">
-        <button class="admin-tab active" data-admin-tab="personal">Personal Bio & Links</button>
-        <button class="admin-tab" data-admin-tab="skills">Manage Skills</button>
-        <button class="admin-tab" data-admin-tab="projects">Manage Projects</button>
-        <button class="admin-tab" data-admin-tab="json">Raw JSON Mode</button>
-      </div>
-
-      <div class="admin-tab-content-container">
-        <!-- Tab 1: Personal Info -->
-        <div class="admin-tab-panel active" id="panel-personal">
-          <form id="admin-personal-form" class="admin-form">
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label>Your Full Name</label>
-                <input type="text" id="adm-name" required />
-              </div>
-              <div class="form-group">
-                <label>Title / Role</label>
-                <input type="text" id="adm-role" required />
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>Availability Badge Text</label>
-              <input type="text" id="adm-availability" required />
-            </div>
-
-            <div class="form-group">
-              <label>Short Bio</label>
-              <textarea id="adm-bio" rows="3" required></textarea>
-            </div>
-
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label>Contact Email</label>
-                <input type="email" id="adm-email" required />
-              </div>
-              <div class="form-group">
-                <label>Location & Timezone</label>
-                <input type="text" id="adm-location" required />
-              </div>
-            </div>
-
-            <div class="form-grid-3">
-              <div class="form-group">
-                <label>GitHub Link</label>
-                <input type="url" id="adm-github" />
-              </div>
-              <div class="form-group">
-                <label>LinkedIn Link</label>
-                <input type="url" id="adm-linkedin" />
-              </div>
-              <div class="form-group">
-                <label>Twitter Link</label>
-                <input type="url" id="adm-twitter" />
-              </div>
-            </div>
-
-            <button type="submit" class="btn btn-primary mt-2">
-              <i data-lucide="check"></i> Save Personal Details
-            </button>
-          </form>
-        </div>
-
-        <!-- Tab 2: Skills Manager -->
-        <div class="admin-tab-panel" id="panel-skills">
-          <div class="admin-action-row">
-            <h4>Skills List (<span id="skill-count-badge">0</span>)</h4>
-            <button id="adm-add-skill-btn" class="btn btn-secondary-sm">
-              <i data-lucide="plus"></i> Add New Skill
-            </button>
-          </div>
-          <div id="admin-skills-list" class="admin-items-list">
-            <!-- Dynamic skills list with edit & delete buttons -->
-          </div>
-        </div>
-
-        <!-- Tab 3: Projects Manager -->
-        <div class="admin-tab-panel" id="panel-projects">
-          <div class="admin-action-row">
-            <h4>Projects List (<span id="project-count-badge">0</span>)</h4>
-            <button id="adm-add-project-btn" class="btn btn-secondary-sm">
-              <i data-lucide="plus"></i> Add New Project
-            </button>
-          </div>
-          <div id="admin-projects-list" class="admin-items-list">
-            <!-- Dynamic projects list -->
-          </div>
-        </div>
-
-        <!-- Tab 4: Raw JSON -->
-        <div class="admin-tab-panel" id="panel-json">
-          <p class="text-sm opacity-80 mb-2">
-            You can export your complete portfolio data as JSON, paste updated data, or reset to defaults anytime.
-          </p>
-          <textarea id="adm-json-textarea" rows="12" class="json-code-textarea"></textarea>
-          <div class="admin-json-actions mt-3">
-            <button id="save-json-btn" class="btn btn-primary"><i data-lucide="save"></i> Apply JSON Data</button>
-            <button id="copy-json-btn" class="btn btn-secondary"><i data-lucide="copy"></i> Copy JSON</button>
-            <button id="reset-data-btn" class="btn btn-danger"><i data-lucide="refresh-cw"></i> Reset To Defaults</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- COMMAND PALETTE OVERLAY -->
-  <div id="cmd-palette-overlay" class="modal-overlay">
-    <div class="cmd-palette-card glass-card">
-      <div class="cmd-search-input-wrapper">
-        <i data-lucide="search" class="cmd-search-icon"></i>
-        <input type="text" id="cmd-search-input" placeholder="Type a command or jump to section (e.g. skills, projects, contact, theme)..." />
-        <span class="cmd-esc-tag">ESC</span>
-      </div>
-
-      <div class="cmd-results-list" id="cmd-results-container">
-        <!-- Rendered dynamically -->
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST NOTIFICATION CONTAINER -->
   <div id="toast-container" class="toast-container"></div>
 
   <script type="module" src="/src/main.js"></script>

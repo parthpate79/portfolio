@@ -1,7 +1,6 @@
 /**
- * COMMAND PALETTE OVERLAY (Ctrl + K)
+ * COMMAND PALETTE OVERLAY (Ctrl + K) - PARTH PATEL PORTFOLIO
  */
-import { playClickSound } from './audio.js';
 
 export function initCommandPalette() {
   const overlay = document.getElementById('cmd-palette-overlay');
@@ -12,13 +11,15 @@ export function initCommandPalette() {
   if (!overlay || !searchInput || !resultsContainer) return;
 
   const commands = [
-    { label: "Jump to About Section", icon: "user", action: () => scrollToSection('#about') },
-    { label: "Jump to Skill Matrix", icon: "cpu", action: () => scrollToSection('#skills') },
-    { label: "Jump to Showcase Projects", icon: "folder-git-2", action: () => scrollToSection('#projects') },
-    { label: "Jump to Creative Playground Lab", icon: "gamepad-2", action: () => scrollToSection('#playground') },
-    { label: "Jump to Experience Timeline", icon: "briefcase", action: () => scrollToSection('#experience') },
-    { label: "Jump to Contact Section", icon: "send", action: () => scrollToSection('#contact') },
-    { label: "Manage Portfolio Content (Live Data)", icon: "edit-3", action: () => openAdminModal() },
+    { label: "Jump to About & Professional Summary", icon: "user", action: () => scrollToSection('#about') },
+    { label: "Jump to Skills Matrix", icon: "cpu", action: () => scrollToSection('#skills') },
+    { label: "Jump to Deployed Projects", icon: "folder-git-2", action: () => scrollToSection('#projects') },
+    { label: "Jump to Software Internship", icon: "briefcase", action: () => scrollToSection('#experience') },
+    { label: "Jump to Academic Education", icon: "graduation-cap", action: () => scrollToSection('#education') },
+    { label: "Jump to Contact & Social Links", icon: "send", action: () => scrollToSection('#contact') },
+    { label: "Open LeetCode Profile (150+ Solved)", icon: "code-2", action: () => window.open("https://leetcode.com/u/parthpatel79_/", "_blank") },
+    { label: "Open GitHub Profile", icon: "github", action: () => window.open("https://github.com/parthpate79", "_blank") },
+    { label: "Manage Resume & Portfolio Content", icon: "edit-3", action: () => openAdminModal() },
     { label: "Switch Theme: Cyberpunk Neon", icon: "palette", action: () => setTheme('cyberpunk') },
     { label: "Switch Theme: Emerald Matrix", icon: "palette", action: () => setTheme('emerald') },
     { label: "Switch Theme: Sunset Glow", icon: "palette", action: () => setTheme('sunset') },
@@ -26,7 +27,6 @@ export function initCommandPalette() {
   ];
 
   function open() {
-    playClickSound();
     overlay.classList.add('active');
     searchInput.value = '';
     renderResults(commands);
@@ -76,7 +76,6 @@ export function initCommandPalette() {
     if (sel) sel.value = theme;
   }
 
-  // Keyboard Event Listeners
   window.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
